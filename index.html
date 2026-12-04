@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Movilidad y Rutas de Personal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+  <!-- Barra Superior Institucional -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-inner">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Registro de Transporte de Personal</h1>
+        <p class="text-xs sm:text-sm text-slate-300">Actualización de datos, ruta y paradero asignado</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- VISTA 1: FORMULARIO PÚBLICO -->
+    <section id="public-form-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+        <h2 class="text-base font-semibold text-slate-800">Ficha de Registro del Trabajador</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Complete todos los campos obligatorios con información verídica.</p>
+      </div>
+
+      <form id="transport-form" class="p-6 space-y-5" novalidate>
+        
+        <!-- Fila 1: DNI y Fotocheck -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="dni" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              DNI <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="dni"
+              name="dni"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="Ej. 71234567"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            />
+            <p id="err-dni" class="hidden text-xs text-red-600 mt-1">Ingrese un DNI válido de 8 dígitos.</p>
+          </div>
+
+          <div>
+            <label for="fotocheck" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              ID de Fotocheck <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="fotocheck"
+              name="fotocheck"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="Ej. 395183"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            />
+            <p id="err-fotocheck" class="hidden text-xs text-red-600 mt-1">Ingrese su número de fotocheck (solo números).</p>
+          </div>
+        </div>
+
+        <!-- Fila 2: Apellidos y Nombres -->
+        <div>
+          <label for="nombres" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Apellidos y Nombres <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="nombres"
+            name="nombres"
+            placeholder="Ej. ALVAREZ CHAMBI VICTOR RAUL"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+          />
+          <p id="err-nombres" class="hidden text-xs text-red-600 mt-1">Ingrese sus apellidos y nombres completos.</p>
+        </div>
+
+        <!-- Fila 3: Celular y Distrito -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="celular" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Número Celular <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="tel"
+              id="celular"
+              name="celular"
+              inputmode="numeric"
+              maxlength="9"
+              placeholder="Ej. 987654321"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            />
+            <p id="err-celular" class="hidden text-xs text-red-600 mt-1">Ingrese un celular válido de 9 dígitos.</p>
+          </div>
+
+          <div>
+            <label for="distrito" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Distrito <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="distrito"
+              name="distrito"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            >
+              <option value="">Seleccione un distrito...</option>
+              <option value="ALTO SELVA ALEGRE">ALTO SELVA ALEGRE</option>
+              <option value="AREQUIPA (CERCADO)">AREQUIPA (CERCADO)</option>
+              <option value="CAYMA">CAYMA</option>
+              <option value="CERRO COLORADO">CERRO COLORADO</option>
+              <option value="CHARACATO">CHARACATO</option>
+              <option value="CHIGUATA">CHIGUATA</option>
+              <option value="JACOBO HUNTER">JACOBO HUNTER</option>
+              <option value="JOSE LUIS BUSTAMANTE Y RIVERO">JOSE LUIS BUSTAMANTE Y RIVERO</option>
+              <option value="LA JOYA">LA JOYA</option>
+              <option value="MARIANO MELGAR">MARIANO MELGAR</option>
+              <option value="MIRAFLORES">MIRAFLORES</option>
+              <option value="MOLLEBAYA">MOLLEBAYA</option>
+              <option value="PAUCARPATA">PAUCARPATA</option>
+              <option value="QUEQUEÑA">QUEQUEÑA</option>
+              <option value="SABANDIA">SABANDIA</option>
+              <option value="SACHACA">SACHACA</option>
+              <option value="SOCABAYA">SOCABAYA</option>
+              <option value="TIABAYA">TIABAYA</option>
+              <option value="UCHUMAYO">UCHUMAYO</option>
+              <option value="VITOR">VITOR</option>
+              <option value="YANAHUARA">YANAHUARA</option>
+              <option value="YARABAMBA">YARABAMBA</option>
+              <option value="YURA">YURA</option>
+            </select>
+            <p id="err-distrito" class="hidden text-xs text-red-600 mt-1">Seleccione su distrito de residencia.</p>
+          </div>
+        </div>
+
+        <!-- Fila 4: Dirección -->
+        <div>
+          <label for="direccion" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Dirección Domiciliaria <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="direccion"
+            name="direccion"
+            placeholder="Ej. Av. Ejército 405 / Urb. Los Álamos Mz. B Lt. 12"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+          />
+          <p id="err-direccion" class="hidden text-xs text-red-600 mt-1">Ingrese su dirección completa.</p>
+        </div>
+
+        <hr class="border-slate-200 my-2" />
+
+        <!-- Fila 5: Selección de Ruta y Paradero Dependiente -->
+        <div class="bg-blue-50/70 p-4 sm:p-5 rounded-xl border border-blue-100 space-y-4">
+          <div>
+            <label for="ruta" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Ruta de Movilidad <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="ruta"
+              name="ruta"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            >
+              <option value="">-- Seleccione una Ruta --</option>
+            </select>
+            <p id="err-ruta" class="hidden text-xs text-red-600 mt-1">Debe seleccionar una ruta.</p>
+          </div>
+
+          <!-- Contenedor dinámico de Paradero -->
+          <div id="paradero-wrapper" class="hidden fade-in space-y-3">
+            <div>
+              <label for="paradero" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Paradero de Abordaje <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="paradero"
+                name="paradero"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-blue-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              >
+                <option value="">-- Seleccione su Paradero --</option>
+              </select>
+              <p id="err-paradero" class="hidden text-xs text-red-600 mt-1">Debe seleccionar un paradero de la lista.</p>
+            </div>
+
+            <!-- Recorrido visual rápido -->
+            <div class="pt-1">
+              <p class="text-xs font-medium text-slate-500 mb-2">Paraderos disponibles en esta ruta (puede hacer clic para elegir):</p>
+              <div id="paraderos-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de Envío -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Registrar mis Datos</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- VISTA DE CONFIRMACIÓN TRAS ENVIAR -->
+    <section id="success-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-slate-800">¡Registro Guardado Correctamente!</h2>
+      <p class="text-sm text-slate-600 mt-2 max-w-md mx-auto">
+        Tus datos de movilidad han sido registrados en el sistema. Gracias por completar el formulario.
+      </p>
+      <div id="summary-box" class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-xs text-slate-700 max-w-md mx-auto space-y-1.5"></div>
+      <button
+        type="button"
+        id="new-record-btn"
+        class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium transition cursor-pointer"
+      >
+        Registrar otra persona
+      </button>
+    </section>
+
+    <!-- VISTA 2: PANEL DE ADMINISTRACIÓN PRIVADO (OCULTO POR DEFECTO) -->
+    <section id="admin-panel-section" class="hidden space-y-5 fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h2 class="text-lg font-bold text-slate-800">Base de Datos de Rutas</h2>
+          </div>
+          <p id="admin-user-email" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            id="export-csv-btn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Descargar Excel (CSV)
+          </button>
+
+          <button
+            type="button"
+            id="close-admin-btn"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            Volver al Formulario
+          </button>
+
+          <button
+            type="button"
+            id="logout-btn"
+            class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtros y Resumen -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar por DNI, nombre o fotocheck..."
+            class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+          <select
+            id="filter-ruta"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+          >
+            <option value="">Todas las rutas</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span>Total de registros encontrados: <strong id="total-count" class="text-slate-800">0</strong></span>
+          <span id="sync-status">Conectado en tiempo real</span>
+        </div>
+
+        <!-- Tabla Responsiva -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-semibold">Fotocheck</th>
+                <th class="py-2.5 px-3 font-semibold">DNI</th>
+                <th class="py-2.5 px-3 font-semibold">Apellidos y Nombres</th>
+                <th class="py-2.5 px-3 font-semibold">Celular</th>
+                <th class="py-2.5 px-3 font-semibold">Distrito / Dirección</th>
+                <th class="py-2.5 px-3 font-semibold">Ruta</th>
+                <th class="py-2.5 px-3 font-semibold">Paradero</th>
+                <th class="py-2.5 px-3 font-semibold text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody" class="divide-y divide-slate-200">
+              <tr>
+                <td colspan="8" class="py-6 text-center text-slate-400">Cargando registros...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE ACCESO OCULTO (CAMUFLADO EN EL COPYRIGHT) -->
+  <div id="login-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-800">Acceso Restringido</h3>
+        <button type="button" id="close-modal-btn" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-email" class="block text-xs font-semibold text-slate-700 mb-1">Correo Autorizado</label>
+          <input
+            type="email"
+            id="admin-email"
+            required
+            placeholder="admin@correo.com"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+        <div>
+          <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+          <input
+            type="password"
+            id="admin-password"
+            required
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-600"></p>
+        <button
+          type="submit"
+          id="login-submit-btn"
+          class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer"
+        >
+          Ingresar al Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pie de Página con Enlace de Copyright Camuflado -->
+  <footer class="py-6 text-center text-xs text-slate-400 select-none">
+    <p>
+      <span id="secret-copyright-trigger" class="cursor-default hover:text-slate-500 transition-colors">
+        &copy; 2026 Sistema de Transporte y Movilidad de Personal. Todos los derechos reservados.
+      </span>
+    </p>
+  </footer>
+
+  <!-- Lógica de Aplicación y Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      deleteDoc,
+      doc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+
+    // Configuración actualizada de tu proyecto Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDaE7H0cHU29i2aji8Mo7smQoPE3UE88d0",
+      authDomain: "data-personal-g4s.firebaseapp.com",
+      projectId: "data-personal-g4s",
+      storageBucket: "data-personal-g4s.firebasestorage.app",
+      messagingSenderId: "23321242309",
+      appId: "1:23321242309:web:75e9837103d40cd80d9eac"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // Definición exacta de Rutas y Paraderos
+    const RUTAS_DATA = {
+      "R1 - PLAZA - NORTE": [
+        "IGLESIA ZAMACOLA",
+        "LA FONDA",
+        "MOISES HERESI",
+        "CLINICA SAN JUAN DE DIOS",
+        "MAFRE"
+      ],
+      "R1B - IGLESIA ZAMACOLA": [
+        "IGLESIA ZAMACOLA",
+        "LA FONDA",
+        "MOISES HERESI",
+        "CLINICA SAN JUAN DE DIOS",
+        "LA RECOLETA",
+        "ESQUINA PARQUE MELGAR"
+      ],
+      "R2 - UMACHIRI": [
+        "PLAZA UMACHIRI",
+        "FERIA ALTIPLANO",
+        "AV. VENEZUELA",
+        "COLEGIO INDEPENDENCIA (ESQUINA GARCIA CARBAJAL)",
+        "ESQUINA PARQUE MELGAR"
+      ],
+      "R3 - SOCABAYA": [
+        "GRIFO EL POLAR SOCABAYA",
+        "GRIFO SAN FERNANDO",
+        "PLAZA LOS TORITOS",
+        "CEMENTERIO",
+        "GRIFO MONTERREY",
+        "BAHIA G4S",
+        "FACULTAD DE MEDICINA",
+        "AV. SALAVERRY LA MERCED"
+      ],
+      "R4 - ASA": [
+        "ESQUINA ESPAÑA CON 12 DE OCTUBRE",
+        "PARQUE ESPIRITU SANTO",
+        "CAPILLA SR. DE HUANCA",
+        "UNIVERSIDAD SAN PABLO"
+      ],
+      "R5 - ALTO CAYMA": [
+        "ESTADIO BOLOGNESI",
+        "PLAZA LA TOMILLA",
+        "PISCINA LA TOMILLA",
+        "PLAZA DE CAYMA",
+        "CRUCE AV. EJERCITO"
+      ],
+      "R6 - PAUCARPATA": [
+        "BADEN",
+        "OVALO COLONIAL",
+        "GOBIERNO REGIONAL",
+        "RESERVORIO GUARDIA CIVIL",
+        "TEPSUP",
+        "DOLORES"
+      ],
+      "RUTA": [
+        "ESQUINA PARQUE MELGAR",
+        "COMPLEJO SMCV",
+        "TINGO CUARTEL",
+        "CALICANTO",
+        "TRIANGULO TIABAYA",
+        "ALATA"
+      ]
+    };
+
+    // Referencias DOM
+    const rutaSelect = document.getElementById("ruta");
+    const paraderoWrapper = document.getElementById("paradero-wrapper");
+    const paraderoSelect = document.getElementById("paradero");
+    const paraderosPills = document.getElementById("paraderos-pills");
+    const filterRutaSelect = document.getElementById("filter-ruta");
+    const form = document.getElementById("transport-form");
+
+    // Poblar selector de Rutas y filtro de admin
+    Object.keys(RUTAS_DATA).forEach((ruta) => {
+      const opt1 = document.createElement("option");
+      opt1.value = ruta;
+      opt1.textContent = ruta;
+      rutaSelect.appendChild(opt1);
+
+      const opt2 = document.createElement("option");
+      opt2.value = ruta;
+      opt2.textContent = ruta;
+      filterRutaSelect.appendChild(opt2);
+    });
+
+    // Evento dinámico: Al elegir Ruta -> cargar Paraderos
+    rutaSelect.addEventListener("change", () => {
+      const selectedRuta = rutaSelect.value;
+      paraderoSelect.innerHTML = '<option value="">-- Seleccione su Paradero --</option>';
+      paraderosPills.innerHTML = "";
+
+      if (!selectedRuta || !RUTAS_DATA[selectedRuta]) {
+        paraderoWrapper.classList.add("hidden");
+        return;
+      }
+
+      const paraderos = RUTAS_DATA[selectedRuta];
+      paraderos.forEach((paradero, index) => {
+        const option = document.createElement("option");
+        option.value = paradero;
+        option.textContent = `${index + 1}. ${paradero}`;
+        paraderoSelect.appendChild(option);
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = `${index + 1}. ${paradero}`;
+        pill.className =
+          "text-[11px] px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition cursor-pointer";
+        pill.addEventListener("click", () => {
+          paraderoSelect.value = paradero;
+          updateActivePill();
+          document.getElementById("err-paradero").classList.add("hidden");
+        });
+        paraderosPills.appendChild(pill);
+      });
+
+      paraderoWrapper.classList.remove("hidden");
+      document.getElementById("err-ruta").classList.add("hidden");
+    });
+
+    paraderoSelect.addEventListener("change", updateActivePill);
+
+    function updateActivePill() {
+      const currentVal = paraderoSelect.value;
+      Array.from(paraderosPills.children).forEach((btn) => {
+        const textWithoutNumber = btn.textContent.replace(/^\d+\.\s*/, "");
+        if (textWithoutNumber === currentVal) {
+          btn.className =
+            "text-[11px] px-2.5 py-1 rounded-lg bg-blue-600 border border-blue-600 text-white font-medium shadow-xs transition cursor-pointer";
+        } else {
+          btn.className =
+            "text-[11px] px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition cursor-pointer";
+        }
+      });
+    }
+
+    // Restricción de solo números en DNI, Fotocheck y Celular
+    ["dni", "fotocheck", "celular"].forEach((id) => {
+      const input = document.getElementById(id);
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "");
+      });
+    });
+
+    // Validación y Envío del Formulario
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const dni = document.getElementById("dni").value.trim();
+      const fotocheck = document.getElementById("fotocheck").value.trim();
+      const nombres = document.getElementById("nombres").value.trim().toUpperCase();
+      const celular = document.getElementById("celular").value.trim();
+      const distrito = document.getElementById("distrito").value;
+      const direccion = document.getElementById("direccion").value.trim().toUpperCase();
+      const ruta = rutaSelect.value;
+      const paradero = paraderoSelect.value;
+
+      let valid = true;
+
+      const setErr = (id, condition) => {
+        const el = document.getElementById(`err-${id}`);
+        if (condition) {
+          el.classList.remove("hidden");
+          valid = false;
+        } else {
+          el.classList.add("hidden");
+        }
+      };
+
+      setErr("dni", !/^\d{8}$/.test(dni));
+      setErr("fotocheck", !/^\d{4,10}$/.test(fotocheck));
+      setErr("nombres", nombres.length < 5);
+      setErr("celular", !/^9\d{8}$/.test(celular));
+      setErr("distrito", !distrito);
+      setErr("direccion", direccion.length < 5);
+      setErr("ruta", !ruta);
+      setErr("paradero", !paradero);
+
+      if (!valid) return;
+
+      const submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Guardando registro...</span>';
+
+      try {
+        await addDoc(collection(db, "registros_rutas"), {
+          dni,
+          fotocheck,
+          nombres,
+          celular,
+          distrito,
+          direccion,
+          ruta,
+          paradero,
+          fechaRegistro: new Date().toLocaleString("es-PE"),
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById("summary-box").innerHTML = `
+          <div><strong>Trabajador:</strong> ${nombres}</div>
+          <div><strong>DNI:</strong> ${dni} | <strong>Fotocheck:</strong> ${fotocheck}</div>
+          <div><strong>Ruta:</strong> ${ruta}</div>
+          <div><strong>Paradero:</strong> ${paradero}</div>
+        `;
+
+        document.getElementById("public-form-section").classList.add("hidden");
+        document.getElementById("success-section").classList.remove("hidden");
+        form.reset();
+        paraderoWrapper.classList.add("hidden");
+      } catch (error) {
+        alert("Ocurrió un error al guardar los datos. Verifique su conexión a internet e intente nuevamente.");
+        console.error(error);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <span>Registrar mis Datos</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        `;
+      }
+    });
+
+    document.getElementById("new-record-btn").addEventListener("click", () => {
+      document.getElementById("success-section").classList.add("hidden");
+      document.getElementById("public-form-section").classList.remove("hidden");
+    });
+
+    // ==========================================
+    // ACCESO CAMUFLADO EN EL COPYRIGHT Y PANEL
+    // ==========================================
+    const secretTrigger = document.getElementById("secret-copyright-trigger");
+    const loginModal = document.getElementById("login-modal");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const adminLoginForm = document.getElementById("admin-login-form");
+    const loginError = document.getElementById("login-error");
+
+    const publicFormSection = document.getElementById("public-form-section");
+    const successSection = document.getElementById("success-section");
+    const adminPanelSection = document.getElementById("admin-panel-section");
+
+    let allRecords = [];
+    let unsubscribeSnapshot = null;
+
+    secretTrigger.addEventListener("click", () => {
+      if (auth.currentUser) {
+        showAdminPanel();
+      } else {
+        loginError.classList.add("hidden");
+        loginModal.classList.remove("hidden");
+      }
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      loginModal.classList.add("hidden");
+    });
+
+    adminLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
+      const btn = document.getElementById("login-submit-btn");
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      loginError.classList.add("hidden");
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        loginModal.classList.add("hidden");
+        adminLoginForm.reset();
+        showAdminPanel();
+      } catch (err) {
+        loginError.textContent = "Credenciales incorrectas o sin permisos de acceso.";
+        loginError.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar al Panel";
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("admin-user-email").textContent = `Sesión iniciada como: ${user.email}`;
+        startListeningRecords();
+      } else {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        allRecords = [];
+        hideAdminPanel();
+      }
+    });
+
+    function showAdminPanel() {
+      publicFormSection.classList.add("hidden");
+      successSection.classList.add("hidden");
+      adminPanelSection.classList.remove("hidden");
+    }
+
+    function hideAdminPanel() {
+      adminPanelSection.classList.add("hidden");
+      publicFormSection.classList.remove("hidden");
+    }
+
+    document.getElementById("close-admin-btn").addEventListener("click", hideAdminPanel);
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+      hideAdminPanel();
+    });
+
+    function startListeningRecords() {
+      if (unsubscribeSnapshot) return;
+      const q = query(collection(db, "registros_rutas"), orderBy("createdAt", "desc"));
+      unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+        allRecords = snapshot.docs.map((docSnap) => ({
+          id: docSnap.id,
+          ...docSnap.data()
+        }));
+        renderTable();
+      });
+    }
+
+    const searchInput = document.getElementById("search-input");
+    searchInput.addEventListener("input", renderTable);
+    filterRutaSelect.addEventListener("change", renderTable);
+
+    function renderTable() {
+      const term = searchInput.value.trim().toLowerCase();
+      const rutaFilter = filterRutaSelect.value;
+
+      const filtered = allRecords.filter((item) => {
+        const matchesRuta = !rutaFilter || item.ruta === rutaFilter;
+        const matchesTerm =
+          !term ||
+          (item.dni && item.dni.toLowerCase().includes(term)) ||
+          (item.nombres && item.nombres.toLowerCase().includes(term)) ||
+          (item.fotocheck && item.fotocheck.toLowerCase().includes(term));
+        return matchesRuta && matchesTerm;
+      });
+
+      document.getElementById("total-count").textContent = filtered.length;
+      const tbody = document.getElementById("records-tbody");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay registros que coincidan con la búsqueda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (r) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3 font-semibold text-blue-700">${r.fotocheck || "-"}</td>
+            <td class="py-2.5 px-3 font-medium">${r.dni || "-"}</td>
+            <td class="py-2.5 px-3">${r.nombres || "-"}</td>
+            <td class="py-2.5 px-3">${r.celular || "-"}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-medium text-slate-700">${r.distrito || "-"}</div>
+              <div class="text-[11px] text-slate-500">${r.direccion || "-"}</div>
+            </td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${r.ruta || "-"}</td>
+            <td class="py-2.5 px-3 text-slate-700">${r.paradero || "-"}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button
+                type="button"
+                data-id="${r.id}"
+                class="delete-row-btn text-red-600 hover:text-red-800 font-medium px-2 py-1 rounded hover:bg-red-50 transition cursor-pointer"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".delete-row-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          if (confirm("¿Seguro que deseas eliminar este registro permanentemente?")) {
+            await deleteDoc(doc(db, "registros_rutas", id));
+          }
+        });
+      });
+    }
+
+    // Exportar a CSV compatible con Excel (con BOM UTF-8 para tildes y Ñ)
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      if (allRecords.length === 0) {
+        alert("No hay registros disponibles para descargar.");
+        return;
+      }
+
+      const headers = [
+        "ID FOTOCHECK",
+        "DNI",
+        "APELLIDOS Y NOMBRES",
+        "CELULAR",
+        "DISTRITO",
+        "DIRECCION",
+        "RUTA",
+        "PARADERO",
+        "FECHA REGISTRO"
+      ];
+
+      const escapeCSV = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+
+      const rows = allRecords.map((r) =>
+        [
+          escapeCSV(r.fotocheck),
+          escapeCSV(r.dni),
+          escapeCSV(r.nombres),
+          escapeCSV(r.celular),
+          escapeCSV(r.distrito),
+          escapeCSV(r.direccion),
+          escapeCSV(r.ruta),
+          escapeCSV(r.paradero),
+          escapeCSV(r.fechaRegistro)
+        ].join(";")
+      );
+
+      const csvContent = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `Rutas_Personal_${today}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
