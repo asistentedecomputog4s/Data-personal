@@ -178,6 +178,36 @@
           <p id="err-direccion" class="hidden text-xs text-red-600 mt-1">Ingrese su dirección completa.</p>
         </div>
 
+        <!-- Fila 4.5: Deja movilidad o toma van en complejo (SI / NO, por defecto NO) -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="block text-sm font-semibold text-slate-800">
+              Deja movilidad o toma van en complejo: <span class="text-red-500">*</span>
+            </span>
+            <span class="text-xs text-slate-500">Seleccione SI o NO según corresponda.</span>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-slate-200/80 p-1 shrink-0 self-start sm:self-auto" role="group" aria-label="Deja movilidad o toma van en complejo">
+            <button
+              type="button"
+              id="btn-van-si"
+              data-value="SI"
+              class="van-toggle-btn px-5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer"
+            >
+              SI
+            </button>
+            <button
+              type="button"
+              id="btn-van-no"
+              data-value="NO"
+              class="van-toggle-btn px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs transition cursor-pointer"
+            >
+              NO
+            </button>
+          </div>
+          <input type="hidden" id="van-complejo" name="vanComplejo" value="NO" />
+        </div>
+
         <hr class="border-slate-200 my-2" />
 
         <!-- Fila 5: Selección de Ruta y Paradero Dependiente -->
@@ -332,6 +362,7 @@
                 <th class="py-2.5 px-3 font-semibold">Apellidos y Nombres</th>
                 <th class="py-2.5 px-3 font-semibold">Celular</th>
                 <th class="py-2.5 px-3 font-semibold">Distrito / Dirección</th>
+                <th class="py-2.5 px-3 font-semibold">Van Complejo</th>
                 <th class="py-2.5 px-3 font-semibold">Ruta</th>
                 <th class="py-2.5 px-3 font-semibold">Paradero</th>
                 <th class="py-2.5 px-3 font-semibold text-center">Acción</th>
@@ -339,7 +370,7 @@
             </thead>
             <tbody id="records-tbody" class="divide-y divide-slate-200">
               <tr>
-                <td colspan="8" class="py-6 text-center text-slate-400">Cargando registros...</td>
+                <td colspan="9" class="py-6 text-center text-slate-400">Cargando registros...</td>
               </tr>
             </tbody>
           </table>
@@ -511,6 +542,28 @@
     const filterRutaSelect = document.getElementById("filter-ruta");
     const form = document.getElementById("transport-form");
 
+    // Botones SI / NO para "Deja movilidad o toma van en complejo"
+    const btnVanSi = document.getElementById("btn-van-si");
+    const btnVanNo = document.getElementById("btn-van-no");
+    const vanComplejoInput = document.getElementById("van-complejo");
+
+    function setVanComplejoValue(value) {
+      vanComplejoInput.value = value;
+      const activeClasses = "van-toggle-btn px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-xs transition cursor-pointer";
+      const inactiveClasses = "van-toggle-btn px-5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer";
+
+      if (value === "SI") {
+        btnVanSi.className = activeClasses;
+        btnVanNo.className = inactiveClasses;
+      } else {
+        btnVanNo.className = activeClasses;
+        btnVanSi.className = inactiveClasses;
+      }
+    }
+
+    btnVanSi.addEventListener("click", () => setVanComplejoValue("SI"));
+    btnVanNo.addEventListener("click", () => setVanComplejoValue("NO"));
+
     // Poblar selector de Rutas y filtro de admin
     Object.keys(RUTAS_DATA).forEach((ruta) => {
       const opt1 = document.createElement("option");
@@ -593,6 +646,7 @@
       const celular = document.getElementById("celular").value.trim();
       const distrito = document.getElementById("distrito").value;
       const direccion = document.getElementById("direccion").value.trim().toUpperCase();
+      const vanComplejo = vanComplejoInput.value || "NO";
       const ruta = rutaSelect.value;
       const paradero = paraderoSelect.value;
 
@@ -631,6 +685,7 @@
           celular,
           distrito,
           direccion,
+          vanComplejo,
           ruta,
           paradero,
           fechaRegistro: new Date().toLocaleString("es-PE"),
@@ -640,6 +695,7 @@
         document.getElementById("summary-box").innerHTML = `
           <div><strong>Trabajador:</strong> ${nombres}</div>
           <div><strong>DNI:</strong> ${dni} | <strong>Fotocheck:</strong> ${fotocheck}</div>
+          <div><strong>Deja movilidad o toma van en complejo:</strong> ${vanComplejo}</div>
           <div><strong>Ruta:</strong> ${ruta}</div>
           <div><strong>Paradero:</strong> ${paradero}</div>
         `;
@@ -647,6 +703,7 @@
         document.getElementById("public-form-section").classList.add("hidden");
         document.getElementById("success-section").classList.remove("hidden");
         form.reset();
+        setVanComplejoValue("NO");
         paraderoWrapper.classList.add("hidden");
       } catch (error) {
         alert("Ocurrió un error al guardar los datos. Verifique su conexión a internet e intente nuevamente.");
@@ -786,7 +843,7 @@
       const tbody = document.getElementById("records-tbody");
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay registros que coincidan con la búsqueda.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400">No hay registros que coincidan con la búsqueda.</td></tr>`;
         return;
       }
 
@@ -802,6 +859,7 @@
               <div class="font-medium text-slate-700">${r.distrito || "-"}</div>
               <div class="text-[11px] text-slate-500">${r.direccion || "-"}</div>
             </td>
+            <td class="py-2.5 px-3 font-semibold ${r.vanComplejo === "SI" ? "text-emerald-700" : "text-slate-600"}">${r.vanComplejo || "NO"}</td>
             <td class="py-2.5 px-3 font-semibold text-slate-800">${r.ruta || "-"}</td>
             <td class="py-2.5 px-3 text-slate-700">${r.paradero || "-"}</td>
             <td class="py-2.5 px-3 text-center">
@@ -842,6 +900,7 @@
         "CELULAR",
         "DISTRITO",
         "DIRECCION",
+        "DEJA MOVILIDAD O TOMA VAN EN COMPLEJO",
         "RUTA",
         "PARADERO",
         "FECHA REGISTRO"
@@ -857,6 +916,7 @@
           escapeCSV(r.celular),
           escapeCSV(r.distrito),
           escapeCSV(r.direccion),
+          escapeCSV(r.vanComplejo || "NO"),
           escapeCSV(r.ruta),
           escapeCSV(r.paradero),
           escapeCSV(r.fechaRegistro)
