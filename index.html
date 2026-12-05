@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G4S - Registro de Movilidad y Rutas de Personal</title>
+  <title>Registro de Movilidad y Rutas de Personal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,25 +24,14 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-800 antialiased">
 
-  <!-- Barra Superior Institucional con Logo G4S -->
-  <header class="bg-slate-900 text-white shadow-md border-b-4 border-[#dc2626]">
-    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center gap-4">
-      <!-- Contenedor del Logo G4S -->
-      <div class="bg-white px-3 py-2 rounded-xl shadow-sm shrink-0 flex items-center justify-center">
-        <svg class="h-9 w-auto" viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg" aria-label="Logo G4S">
-          <!-- Letra G -->
-          <path d="M88 58 A 37 37 0 1 0 92 103 L 92 81 L 63 81 L 63 95 L 76 95 A 21 21 0 1 1 75 72 Z" fill="#262626"/>
-          <!-- Triángulo rojo superior -->
-          <path d="M62 20 L 122 20 C 136 20 144 31 139 45 L 106 102 Z" fill="#dc2626"/>
-          <!-- Triángulo rojo interno del 4 -->
-          <path d="M142 61 L 142 89 L 125 89 Z" fill="#dc2626"/>
-          <!-- Base roja inferior bajo el 4 -->
-          <path d="M114 114 L 185 114 L 198 136 L 138 136 C 127 136 120 128 114 114 Z" fill="#dc2626"/>
-          <!-- Letra S -->
-          <path d="M236 56 C 225 46 206 43 192 50 C 179 56 177 73 189 82 C 197 88 211 91 216 96 C 220 100 218 107 210 109 C 201 111 190 107 183 101 L 173 115 C 185 125 204 128 219 121 C 235 114 239 95 227 84 C 219 77 205 74 200 69 C 196 65 198 59 206 58 C 214 57 222 60 228 66 Z" fill="#262626"/>
+  <!-- Barra Superior Institucional -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center shrink-0 shadow-inner">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
         </svg>
       </div>
-
       <div>
         <h1 class="text-lg sm:text-xl font-bold tracking-tight">Registro de Transporte de Personal</h1>
         <p class="text-xs sm:text-sm text-slate-300">Actualización de datos, ruta y paradero asignado</p>
@@ -66,7 +55,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="dni" class="block text-sm font-semibold text-slate-700 mb-1.5">
-              DNI <span class="text-red-600">*</span>
+              DNI <span class="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -76,14 +65,14 @@
               maxlength="8"
               placeholder="Ej. 71234567"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
             />
             <p id="err-dni" class="hidden text-xs text-red-600 mt-1">Ingrese un DNI válido de 8 dígitos.</p>
           </div>
 
           <div>
             <label for="fotocheck" class="block text-sm font-semibold text-slate-700 mb-1.5">
-              ID de Fotocheck <span class="text-red-600">*</span>
+              ID de Fotocheck <span class="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -93,7 +82,7 @@
               maxlength="10"
               placeholder="Ej. 395183"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
             />
             <p id="err-fotocheck" class="hidden text-xs text-red-600 mt-1">Ingrese su número de fotocheck (solo números).</p>
           </div>
@@ -102,15 +91,15 @@
         <!-- Fila 2: Apellidos y Nombres -->
         <div>
           <label for="nombres" class="block text-sm font-semibold text-slate-700 mb-1.5">
-            Apellidos y Nombres <span class="text-red-600">*</span>
+            Apellidos y Nombres <span class="text-red-500">*</span>
           </label>
           <input
             type="text"
             id="nombres"
             name="nombres"
-            placeholder="Ej. CONDORI SANCHEZ MIGUEL ANGEL"
+            placeholder="Ej. QUISPE MAMANI CARLOS ALBERTO"
             required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
           />
           <p id="err-nombres" class="hidden text-xs text-red-600 mt-1">Ingrese sus apellidos y nombres completos.</p>
         </div>
@@ -119,7 +108,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="celular" class="block text-sm font-semibold text-slate-700 mb-1.5">
-              Número Celular <span class="text-red-600">*</span>
+              Número Celular <span class="text-red-500">*</span>
             </label>
             <input
               type="tel"
@@ -129,20 +118,20 @@
               maxlength="9"
               placeholder="Ej. 987654321"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
             />
             <p id="err-celular" class="hidden text-xs text-red-600 mt-1">Ingrese un celular válido de 9 dígitos.</p>
           </div>
 
           <div>
             <label for="distrito" class="block text-sm font-semibold text-slate-700 mb-1.5">
-              Distrito <span class="text-red-600">*</span>
+              Distrito <span class="text-red-500">*</span>
             </label>
             <select
               id="distrito"
               name="distrito"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
             >
               <option value="">Seleccione un distrito...</option>
               <option value="ALTO SELVA ALEGRE">ALTO SELVA ALEGRE</option>
@@ -176,7 +165,7 @@
         <!-- Fila 4: Dirección -->
         <div>
           <label for="direccion" class="block text-sm font-semibold text-slate-700 mb-1.5">
-            Dirección Domiciliaria <span class="text-red-600">*</span>
+            Dirección Domiciliaria <span class="text-red-500">*</span>
           </label>
           <input
             type="text"
@@ -184,7 +173,7 @@
             name="direccion"
             placeholder="Ej. Av. Ejército 405 / Urb. Los Álamos Mz. B Lt. 12"
             required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
           />
           <p id="err-direccion" class="hidden text-xs text-red-600 mt-1">Ingrese su dirección completa.</p>
         </div>
@@ -192,16 +181,16 @@
         <hr class="border-slate-200 my-2" />
 
         <!-- Fila 5: Selección de Ruta y Paradero Dependiente -->
-        <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
+        <div class="bg-blue-50/70 p-4 sm:p-5 rounded-xl border border-blue-100 space-y-4">
           <div>
             <label for="ruta" class="block text-sm font-semibold text-slate-800 mb-1.5">
-              Ruta de Movilidad <span class="text-red-600">*</span>
+              Ruta de Movilidad <span class="text-red-500">*</span>
             </label>
             <select
               id="ruta"
               name="ruta"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
             >
               <option value="">-- Seleccione una Ruta --</option>
             </select>
@@ -212,13 +201,13 @@
           <div id="paradero-wrapper" class="hidden fade-in space-y-3">
             <div>
               <label for="paradero" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                Paradero de Abordaje <span class="text-red-600">*</span>
+                Paradero de Abordaje <span class="text-red-500">*</span>
               </label>
               <select
                 id="paradero"
                 name="paradero"
                 required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-red-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-blue-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
               >
                 <option value="">-- Seleccione su Paradero --</option>
               </select>
@@ -238,7 +227,7 @@
           <button
             type="submit"
             id="submit-btn"
-            class="w-full bg-[#dc2626] hover:bg-red-700 active:bg-red-800 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Registrar mis Datos</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -276,7 +265,7 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <h2 class="text-lg font-bold text-slate-800">Base de Datos de Rutas G4S</h2>
+            <h2 class="text-lg font-bold text-slate-800">Base de Datos de Rutas</h2>
           </div>
           <p id="admin-user-email" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
@@ -318,11 +307,11 @@
             type="text"
             id="search-input"
             placeholder="Buscar por DNI, nombre o fotocheck..."
-            class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+            class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
           <select
             id="filter-ruta"
-            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-red-600"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
           >
             <option value="">Todas las rutas</option>
           </select>
@@ -380,7 +369,7 @@
             id="admin-email"
             required
             placeholder="admin@correo.com"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
         <div>
@@ -390,7 +379,7 @@
             id="admin-password"
             required
             placeholder="••••••••"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
         <p id="login-error" class="hidden text-xs text-red-600"></p>
@@ -557,7 +546,7 @@
         pill.type = "button";
         pill.textContent = `${index + 1}. ${paradero}`;
         pill.className =
-          "text-[11px] px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#dc2626] hover:text-white hover:border-[#dc2626] transition cursor-pointer";
+          "text-[11px] px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition cursor-pointer";
         pill.addEventListener("click", () => {
           paraderoSelect.value = paradero;
           updateActivePill();
@@ -578,10 +567,10 @@
         const textWithoutNumber = btn.textContent.replace(/^\d+\.\s*/, "");
         if (textWithoutNumber === currentVal) {
           btn.className =
-            "text-[11px] px-2.5 py-1 rounded-lg bg-[#dc2626] border border-[#dc2626] text-white font-medium shadow-xs transition cursor-pointer";
+            "text-[11px] px-2.5 py-1 rounded-lg bg-blue-600 border border-blue-600 text-white font-medium shadow-xs transition cursor-pointer";
         } else {
           btn.className =
-            "text-[11px] px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-[#dc2626] hover:text-white hover:border-[#dc2626] transition cursor-pointer";
+            "text-[11px] px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition cursor-pointer";
         }
       });
     }
@@ -805,7 +794,7 @@
         .map(
           (r) => `
           <tr class="hover:bg-slate-50 transition">
-            <td class="py-2.5 px-3 font-semibold text-[#dc2626]">${r.fotocheck || "-"}</td>
+            <td class="py-2.5 px-3 font-semibold text-blue-700">${r.fotocheck || "-"}</td>
             <td class="py-2.5 px-3 font-medium">${r.dni || "-"}</td>
             <td class="py-2.5 px-3">${r.nombres || "-"}</td>
             <td class="py-2.5 px-3">${r.celular || "-"}</td>
@@ -881,7 +870,7 @@
       const link = document.createElement("a");
       const today = new Date().toISOString().slice(0, 10);
       link.href = url;
-      link.download = `Rutas_Personal_G4S_${today}.csv`;
+      link.download = `Rutas_Personal_${today}.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
