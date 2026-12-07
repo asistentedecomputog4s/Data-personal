@@ -229,25 +229,56 @@
 
           <!-- Contenedor dinámico de Paradero -->
           <div id="paradero-wrapper" class="hidden fade-in space-y-3">
-            <div>
+            <!-- Selector de Paradero (para rutas con lista) -->
+            <div id="paradero-select-container">
               <label for="paradero" class="block text-sm font-semibold text-slate-800 mb-1.5">
                 Paradero de Abordaje <span class="text-red-500">*</span>
               </label>
               <select
                 id="paradero"
                 name="paradero"
-                required
                 class="w-full px-3.5 py-2.5 rounded-xl border border-blue-300 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
               >
                 <option value="">-- Seleccione su Paradero --</option>
               </select>
-              <p id="err-paradero" class="hidden text-xs text-red-600 mt-1">Debe seleccionar un paradero de la lista.</p>
             </div>
 
-            <!-- Recorrido visual rápido -->
-            <div class="pt-1">
-              <p class="text-xs font-medium text-slate-500 mb-2">Paraderos disponibles en esta ruta (puede hacer clic para elegir):</p>
+            <!-- Cuadro de texto libre para Paradero (en OTROS o escritura manual) -->
+            <div id="paradero-custom-container" class="hidden fade-in">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="paradero-custom" class="block text-sm font-semibold text-slate-800">
+                  Escriba el nombre de su Paradero <span class="text-red-500">*</span>
+                </label>
+                <button
+                  type="button"
+                  id="back-to-select-btn"
+                  class="hidden text-xs text-blue-600 hover:underline font-medium cursor-pointer"
+                >
+                  Volver a la lista
+                </button>
+              </div>
+              <input
+                type="text"
+                id="paradero-custom"
+                name="paraderoCustom"
+                placeholder="Ej. ÓVALO DE LOS INCAS / GRIFO PRIMAX..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-blue-300 text-sm uppercase bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              />
+            </div>
+
+            <p id="err-paradero" class="hidden text-xs text-red-600 mt-1">Debe seleccionar o escribir un paradero.</p>
+
+            <!-- Recorrido visual rápido (solo cuando hay lista de paraderos) -->
+            <div id="paraderos-pills-container" class="pt-1 space-y-2">
+              <p class="text-xs font-medium text-slate-500">Paraderos disponibles en esta ruta (puede hacer clic para elegir):</p>
               <div id="paraderos-pills" class="flex flex-wrap gap-1.5"></div>
+              <button
+                type="button"
+                id="switch-to-custom-btn"
+                class="text-xs text-blue-700 hover:text-blue-900 font-medium underline pt-1 inline-block cursor-pointer"
+              >
+                Mi paradero no figura en la lista, quiero escribirlo
+              </button>
             </div>
           </div>
         </div>
@@ -469,7 +500,7 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
-    // Definición exacta de Rutas y Paraderos
+    // Definición exacta de Rutas y Paraderos + opción OTROS
     const RUTAS_DATA = {
       "R1 - PLAZA - NORTE": [
         "IGLESIA ZAMACOLA",
@@ -531,16 +562,25 @@
         "CALICANTO",
         "TRIANGULO TIABAYA",
         "ALATA"
-      ]
+      ],
+      "OTROS": []
     };
 
     // Referencias DOM
     const rutaSelect = document.getElementById("ruta");
     const paraderoWrapper = document.getElementById("paradero-wrapper");
+    const paraderoSelectContainer = document.getElementById("paradero-select-container");
+    const paraderoCustomContainer = document.getElementById("paradero-custom-container");
     const paraderoSelect = document.getElementById("paradero");
+    const paraderoCustomInput = document.getElementById("paradero-custom");
+    const paraderosPillsContainer = document.getElementById("paraderos-pills-container");
     const paraderosPills = document.getElementById("paraderos-pills");
+    const switchToCustomBtn = document.getElementById("switch-to-custom-btn");
+    const backToSelectBtn = document.getElementById("back-to-select-btn");
     const filterRutaSelect = document.getElementById("filter-ruta");
     const form = document.getElementById("transport-form");
+
+    let isCustomParaderoMode = false;
 
     // Botones SI / NO para "Deja movilidad o toma van en complejo"
     const btnVanSi = document.getElementById("btn-van-si");
@@ -577,17 +617,61 @@
       filterRutaSelect.appendChild(opt2);
     });
 
-    // Evento dinámico: Al elegir Ruta -> cargar Paraderos
+    function enableCustomParadero(forceOnlyCustom = false) {
+      isCustomParaderoMode = true;
+      paraderoSelectContainer.classList.add("hidden");
+      paraderosPillsContainer.classList.add("hidden");
+      paraderoCustomContainer.classList.remove("hidden");
+      paraderoSelect.value = "";
+
+      if (forceOnlyCustom) {
+        backToSelectBtn.classList.add("hidden");
+      } else {
+        backToSelectBtn.classList.remove("hidden");
+      }
+      paraderoCustomInput.focus();
+    }
+
+    function enableSelectParadero() {
+      isCustomParaderoMode = false;
+      paraderoCustomContainer.classList.add("hidden");
+      paraderoCustomInput.value = "";
+      paraderoSelectContainer.classList.remove("hidden");
+      paraderosPillsContainer.classList.remove("hidden");
+    }
+
+    switchToCustomBtn.addEventListener("click", () => {
+      enableCustomParadero(false);
+      document.getElementById("err-paradero").classList.add("hidden");
+    });
+
+    backToSelectBtn.addEventListener("click", () => {
+      enableSelectParadero();
+      document.getElementById("err-paradero").classList.add("hidden");
+    });
+
+    // Evento dinámico: Al elegir Ruta -> cargar Paraderos o activar campo libre en OTROS
     rutaSelect.addEventListener("change", () => {
       const selectedRuta = rutaSelect.value;
       paraderoSelect.innerHTML = '<option value="">-- Seleccione su Paradero --</option>';
       paraderosPills.innerHTML = "";
+      paraderoCustomInput.value = "";
+      document.getElementById("err-paradero").classList.add("hidden");
 
       if (!selectedRuta || !RUTAS_DATA[selectedRuta]) {
         paraderoWrapper.classList.add("hidden");
         return;
       }
 
+      paraderoWrapper.classList.remove("hidden");
+      document.getElementById("err-ruta").classList.add("hidden");
+
+      if (selectedRuta === "OTROS") {
+        enableCustomParadero(true);
+        return;
+      }
+
+      enableSelectParadero();
       const paraderos = RUTAS_DATA[selectedRuta];
       paraderos.forEach((paradero, index) => {
         const option = document.createElement("option");
@@ -607,12 +691,16 @@
         });
         paraderosPills.appendChild(pill);
       });
-
-      paraderoWrapper.classList.remove("hidden");
-      document.getElementById("err-ruta").classList.add("hidden");
     });
 
-    paraderoSelect.addEventListener("change", updateActivePill);
+    paraderoSelect.addEventListener("change", () => {
+      updateActivePill();
+      document.getElementById("err-paradero").classList.add("hidden");
+    });
+
+    paraderoCustomInput.addEventListener("input", () => {
+      document.getElementById("err-paradero").classList.add("hidden");
+    });
 
     function updateActivePill() {
       const currentVal = paraderoSelect.value;
@@ -648,7 +736,10 @@
       const direccion = document.getElementById("direccion").value.trim().toUpperCase();
       const vanComplejo = vanComplejoInput.value || "NO";
       const ruta = rutaSelect.value;
-      const paradero = paraderoSelect.value;
+
+      const paradero = isCustomParaderoMode
+        ? paraderoCustomInput.value.trim().toUpperCase()
+        : paraderoSelect.value;
 
       let valid = true;
 
@@ -669,7 +760,7 @@
       setErr("distrito", !distrito);
       setErr("direccion", direccion.length < 5);
       setErr("ruta", !ruta);
-      setErr("paradero", !paradero);
+      setErr("paradero", isCustomParaderoMode ? paradero.length < 2 : !paradero);
 
       if (!valid) return;
 
@@ -704,6 +795,7 @@
         document.getElementById("success-section").classList.remove("hidden");
         form.reset();
         setVanComplejoValue("NO");
+        isCustomParaderoMode = false;
         paraderoWrapper.classList.add("hidden");
       } catch (error) {
         alert("Ocurrió un error al guardar los datos. Verifique su conexión a internet e intente nuevamente.");
